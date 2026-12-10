@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: paper-yard
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: paper-yard
+  template:
+    metadata:
+      labels:
+        app: paper-yard
+    spec:
+      containers:
+        - name: storefront
+          image: ramu252/storefront:v2
+          ports:
+            - containerPort: 80
